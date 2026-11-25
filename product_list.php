@@ -6,7 +6,7 @@ if (!is_array($products)) {
     $products = [];
 }
 
-// Helper to detect or read category cleanly
+
 function getProductCategory($product) {
     if (!empty($product['category'])) {
         return trim($product['category']);
@@ -24,7 +24,7 @@ function getProductCategory($product) {
     return 'Accessories';
 }
 
-// Collect unique categories for filter pills
+
 $categories = ['All'];
 foreach ($products as &$p) {
     $p['_resolved_category'] = getProductCategory($p);
@@ -34,7 +34,7 @@ foreach ($products as &$p) {
 }
 unset($p);
 
-// Optional server-side query support (progressive enhancement)
+
 $searchQuery = trim($_GET['q'] ?? '');
 $selectedCategory = trim($_GET['category'] ?? 'All');
 $sortBy = trim($_GET['sort'] ?? 'featured');
@@ -341,7 +341,7 @@ $sortBy = trim($_GET['sort'] ?? 'featured');
                     }
                 });
 
-                // Sort visible cards
+      
                 visibleCards.sort((a, b) => {
                     const priceA = parseFloat(a.dataset.price || '0');
                     const priceB = parseFloat(b.dataset.price || '0');
@@ -356,12 +356,12 @@ $sortBy = trim($_GET['sort'] ?? 'featured');
                     return idxA - idxB; // 'featured' original order
                 });
 
-                // Re-append sorted cards to grid
+           
                 if (grid) {
                     visibleCards.forEach(card => grid.appendChild(card));
                 }
 
-                // Update count & empty state
+              
                 const count = visibleCards.length;
                 if (resultsCount) {
                     resultsCount.textContent = `Showing ${count} ${count === 1 ? 'item' : 'items'}`;
